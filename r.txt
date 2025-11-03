@@ -1,3 +1,0 @@
-print(f"Your cards: [{i}, {j}]")
-print(f"Computer's first card: {k}") 
-user_choice = input("Type 'y' to get another card, type 'n' to pass: ")
