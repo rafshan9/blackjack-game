@@ -37,28 +37,36 @@ while game_on:
             break
 
 
-    #logic if user selects no
+    # Logic if user selects no
     if user_choice == 'n':
-        print(user_cards)
-        #dealer shows his cards
-        print(computer_cards)
-        #if sum of dealer cards less than 16 dealer takes another card
-        if sum_computer_cards < 16:
-            computer_cards.append(random.randint(1,10))
-        #checks if it is more than 17 now
-        if sum_computer_cards > 17:
-            print(computer_cards)
+        print(f"You stand with: {user_cards} (Total: {sum_user_cards})")
+
+        # Dealer's turn: must hit until 17 or more
+        while sum_computer_cards < 17:
+            computer_cards.append(random.randint(1, 10))
+            sum_computer_cards = sum(computer_cards)  # Recalculate sum
+        
+        print(f"Dealer's final hand: {computer_cards} (Total: {sum_computer_cards})")
+
+        # Final Win/Loss Logic      
+        if sum_computer_cards > 21:
+            print("Dealer busts! You win!")
+        elif sum_user_cards > 21:
+            print("You've already gone bust! You lose.")
+        elif sum_user_cards > sum_computer_cards:
+            print("You win!")
+        elif sum_computer_cards > sum_user_cards:
+            print("You lose.")
+        else:
+            print("It's a draw!")
+
+        # Game is over, so stop the main loop
+        game_on = False
+        
             
             
     
-    #win logic
-    if sum_user_cards > sum_computer_cards:
-        print("You won!")
-        game_on = False
-    else:
-        print("You lose")
-        game_on = False
-        
+    
 
 
         
